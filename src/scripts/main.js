@@ -127,7 +127,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
   tabs.forEach((t) => t.addEventListener('click', () => pick(Number(t.dataset.pass))));
 })();
 
-/* ---------- Load the bar ---------- */
+/* ---------- Load the bar: add plates, hold to lift, three referee lights ---------- */
 (() => {
   const sec = $('#bar');
   if (!sec) return;
@@ -135,17 +135,25 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
   const dip = $('[data-dip]', sec);
   const shake = $('[data-shake]', sec);
   const bends = $$('[data-bend]', sec);
+  const shadows = $$('[data-shd]', sec);
   const trk = $('[data-trk]', sec);
   const stops = $$('.stop', sec);
   const goal = $('[data-goal]', sec);
+  const lights = $('[data-lights]', sec);
+  const units = $$('[data-unit]', sec);
   const wnum = $('[data-wnum]', sec);
   const wEl = $('[data-w]', sec);
+  const uEl = $('[data-u]', sec);
   const lineEl = $('[data-line]', sec);
-  const addBtn = $('[data-add]', sec);
+  const pairsEl = $('[data-pairs]', sec);
+  const addBtns = $$('[data-add]', sec);
+  const dropBtn = $('[data-drop]', sec);
   const holdBtn = $('[data-hold]', sec);
+  const holdLabels = $$('[data-hold-label]', sec);
+  const fill = $('.holdfill', sec);
   const liftedLink = $('[data-lifted]', sec);
   const stripBtn = $('[data-strip]', sec);
-  if (!glow || !dip || !shake || bends.length !== 2 || !trk || !goal || !wnum || !wEl || !lineEl || !addBtn || !holdBtn || !liftedLink || !stripBtn) return;
+  if (!glow || !dip || !shake || bends.length !== 2 || !trk || !goal || !lights || !wnum || !wEl || !uEl || !lineEl || !pairsEl || !addBtns.length || !dropBtn || !holdBtn || !fill || !liftedLink || !stripBtn) return;
 
   const MAX = 7;
   const lines = [
@@ -158,60 +166,91 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
     'One more pair. You know you want to.',
     'That is the owner’s deadlift. Think you can pull it?',
   ];
-  let pairs = 1;
-  let shown = 135;
+  const good = [
+    'Good lift. It was an empty bar, but it counts.',
+    'Good lift. Easy day.',
+    'Good lift. Three white lights.',
+    'Good lift. Somebody at the back nodded.',
+    'Good lift. The room went quiet for that one.',
+    'Good lift. That is a serious pull.',
+    'Good lift. One more pair and you match the owner.',
+    'Good lift. That is the owner’s deadlift.',
+  ];
+  let pairs = 2;
+  let shown = 225;
+  let unit = 'lb';
   let bump = false;
   let holding = false;
-  let lifted = false;
+  let up = false;
+  let verdict = '';
+  let holdMs = 1600;
   let holdTimer;
+  let upTimer;
   let bumpTimer;
   let raf;
 
   const makePlate = (dir) => {
     const el = document.createElement('div');
-    el.className = 'plate';
-    el.style.cssText = '--from: ' + (dir * 28) + 'px; width: clamp(9px, 2vw, 26px); height: clamp(100px, 26vw, 200px); border-radius: 6px; background: linear-gradient(180deg, #F03A2E, #8E1410); flex: none';
+    el.className = 'plate plt';
+    el.style.setProperty('--from', (dir * 28) + 'px');
     return el;
   };
+  const showWeight = () => { wEl.textContent = String(unit === 'kg' ? Math.round(shown / 2.2046) : shown); };
 
   const render = () => {
+    const lifting = holding || up;
     bends.forEach((b) => {
       const dir = Number(b.dataset.bend);
-      let plates = $$('.plate', b);
-      while (plates.length < pairs) { const p = makePlate(dir); b.appendChild(p); plates.push(p); }
+      const ghost = $('.ghost', b);
+      const plates = $$('.plate', b);
+      while (plates.length < pairs) { const p = makePlate(dir); b.insertBefore(p, ghost); plates.push(p); }
       while (plates.length > pairs) plates.pop().remove();
       plates.forEach((p, i) => {
-        p.style.filter = pairs >= MAX ? 'brightness(1.4) saturate(1.25)' : 'none';
+        p.style.filter = pairs >= MAX ? 'brightness(1.25) saturate(1.2)' : 'none';
         p.style.transitionDelay = (i * 45) + 'ms';
       });
-      b.style.transform = 'rotate(' + (dir * pairs * 0.5) + 'deg)';
+      if (ghost) ghost.hidden = pairs >= MAX;
+      b.style.transform = 'rotate(' + (lifting ? dir * pairs * 0.45 : 0) + 'deg)';
     });
-    dip.style.transform = 'translateY(' + (holding || lifted ? '-44px' : bump ? (4 + pairs * 1.5) + 'px' : '0px') + ')';
-    dip.style.transitionDuration = holding ? '1600ms' : '420ms';
-    dip.style.transitionTimingFunction = holding ? 'linear' : 'cubic-bezier(.34,1.56,.64,1)';
-    shake.classList.toggle('shake', holding);
+    dip.style.transform = 'translateY(' + (lifting ? 'clamp(-50px, -5vw, -30px)' : bump ? (3 + pairs) + 'px' : '0px') + ')';
+    dip.style.transitionDuration = holding ? holdMs + 'ms' : bump ? '170ms' : '460ms';
+    dip.style.transitionTimingFunction = holding ? 'cubic-bezier(.3,.05,.35,1)' : bump ? 'cubic-bezier(.55,0,1,.45)' : 'cubic-bezier(.34,1.56,.64,1)';
+    shake.classList.toggle('shake', holding && pairs >= 4);
+    shadows.forEach((s) => { s.style.opacity = lifting ? '0.3' : '1'; });
     trk.style.transform = 'scaleX(' + (pairs / MAX) + ')';
     stops.forEach((s, i) => s.classList.toggle('on', i <= pairs));
     goal.style.color = pairs >= MAX ? '#FFC531' : '#9A9085';
     wnum.classList.toggle('max', pairs >= MAX);
     glow.style.opacity = String(0.35 + pairs * 0.09);
-    lineEl.textContent = lifted ? 'Good lift. Three white lights.' : holding ? 'Keep pulling.' : lines[pairs];
-    addBtn.hidden = pairs >= MAX;
-    holdBtn.hidden = !(pairs >= MAX && !lifted);
-    holdBtn.classList.toggle('holding', holding);
-    liftedLink.hidden = !lifted;
+    lights.classList.toggle('good', verdict === 'good');
+    lights.classList.toggle('no', verdict === 'no');
+    lights.setAttribute('aria-label', verdict === 'good' ? 'Three white lights: good lift' : verdict === 'no' ? 'Three red lights: no lift' : 'Referee lights, waiting for a lift');
+    units.forEach((u) => u.setAttribute('aria-pressed', String(u.dataset.unit === unit)));
+    uEl.textContent = unit === 'kg' ? 'KG' : 'LB';
+    showWeight();
+    lineEl.textContent = verdict === 'good' ? good[pairs] : verdict === 'no' ? 'No lift. Hold it all the way to lockout.' : holding ? 'Keep pulling.' : lines[pairs];
+    pairsEl.textContent = pairs === 0 ? 'Empty bar' : pairs + (pairs === 1 ? ' plate a side' : ' plates a side');
+    addBtns.forEach((b) => { if (b.classList.contains('barbtn')) b.setAttribute('aria-disabled', String(pairs >= MAX)); });
+    dropBtn.setAttribute('aria-disabled', String(pairs <= 0));
+    holdLabels.forEach((l) => { l.textContent = up ? 'Good lift' : holding ? 'Keep pulling' : 'Hold to lift'; });
+    fill.style.transition = 'clip-path ' + (holding ? holdMs + 'ms linear' : '220ms cubic-bezier(.23,1,.32,1)');
+    fill.style.clipPath = lifting ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)';
+    liftedLink.hidden = !(verdict === 'good' && pairs >= MAX);
   };
 
   const load = (n) => {
     clearTimeout(holdTimer);
+    clearTimeout(upTimer);
     clearTimeout(bumpTimer);
     cancelAnimationFrame(raf);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* not available */ }
     const from = shown;
     const to = 45 + n * 90;
     pairs = n;
     holding = false;
-    lifted = false;
-    if (still()) { bump = false; shown = to; wEl.textContent = String(to); render(); return; }
+    up = false;
+    verdict = '';
+    if (still()) { bump = false; shown = to; render(); return; }
     bump = n > 0;
     render();
     bumpTimer = setTimeout(() => { bump = false; render(); }, 140);
@@ -220,7 +259,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
       const k = Math.min(1, (t - t0) / 520);
       const e = 1 - Math.pow(1 - k, 3);
       shown = k < 1 ? Math.round((from + (to - from) * e) / 5) * 5 : to;
-      wEl.textContent = String(shown);
+      showWeight();
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -228,21 +267,35 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 
   const hold = (on) => {
     clearTimeout(holdTimer);
-    if (lifted || pairs < MAX) return;
-    if (!on) { if (holding) { holding = false; render(); } return; }
+    if (!on) {
+      if (!holding) return;
+      clearTimeout(bumpTimer);
+      holding = false;
+      verdict = 'no';
+      bump = true;
+      render();
+      bumpTimer = setTimeout(() => { bump = false; render(); }, 170);
+      return;
+    }
+    if (holding || up) return;
+    clearTimeout(upTimer);
+    holdMs = still() ? 300 : 800 + pairs * 190;
     holding = true;
+    verdict = '';
     render();
     holdTimer = setTimeout(() => {
-      const hadFocus = document.activeElement === holdBtn;
       holding = false;
-      lifted = true;
+      up = true;
+      verdict = 'good';
       render();
-      if (hadFocus) liftedLink.focus();
-    }, 1600);
+      upTimer = setTimeout(() => { up = false; render(); }, 1500);
+    }, holdMs);
   };
 
-  addBtn.addEventListener('click', () => { if (pairs < MAX) load(pairs + 1); });
+  addBtns.forEach((b) => b.addEventListener('click', () => { if (pairs < MAX) load(pairs + 1); }));
+  dropBtn.addEventListener('click', () => { if (pairs > 0) load(pairs - 1); });
   stripBtn.addEventListener('click', () => load(0));
+  units.forEach((u) => u.addEventListener('click', () => { unit = u.dataset.unit; render(); }));
   holdBtn.addEventListener('pointerdown', () => hold(true));
   ['pointerup', 'pointerleave', 'pointercancel', 'keyup'].forEach((ev) => holdBtn.addEventListener(ev, () => hold(false)));
   holdBtn.addEventListener('keydown', (e) => {

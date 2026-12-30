@@ -22,7 +22,11 @@ Everything the client supplies is in `src/data/site.ts`:
 - `passes`: pass names, prices and lines.
 - `reels`: TikTok video ids, captions and view counts. Covers are `public/images/reel-1.jpg` to `reel-5.jpg`, in the same order.
 
-`public/images/hero.jpg`, `coach.jpg` and `visit.jpg` are stock placeholders to swap for the gym's own photos.
+Photos in `public/images` are his own, taken from his Instagram:
+
+- `lift-1.jpg`, `lift-2.jpg`, `lift-3.jpg`: the three frames the hero cycles through. They carry a Michael Joseph Photography watermark, so get the photographer's OK before going live. The footer credit is `photoCredit` in `src/data/site.ts`.
+- `coach.jpg`: the trophy shot in the coach section.
+- `visit.jpg`: the jersey shot behind the address.
 
 Set the live address in `astro.config.mjs` once the domain is known.
 
@@ -30,4 +34,4 @@ Set the live address in `astro.config.mjs` once the domain is known.
 
 - `src/pages/index.astro`: the page.
 - `src/styles/global.css`: animations, states and the phone layout.
-- `src/scripts/main.js`: navigation, pass switch, the barbell, coaching rows, the video sheet.
+- `src/scripts/main.js`: navigation, pass switch, the barbell (plates, hold to lift, referee lights, lb/kg), coaching rows, the video sheet.

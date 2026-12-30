@@ -6,6 +6,8 @@ export const site = {
   // WhatsApp number in international format, digits only (for example 18681234567).
   whatsapp: '',
   hours: '[YOUR OPENING HOURS]',
+  // Shown in the footer. The three lift photos in the hero carry this photographer's watermark.
+  photoCredit: 'Meet photos by Michael Joseph Photography',
 };
 
 export const passes = [
