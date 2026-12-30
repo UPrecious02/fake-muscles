@@ -4,10 +4,7 @@ export const site = {
   name: 'Fake Muscles Fitness Gym',
   tiktok: 'mrfakemuscles',
   // WhatsApp number in international format, digits only (for example 18681234567).
-  // While it is empty, the booking button scrolls to the Visit section instead.
   whatsapp: '',
-  address: ['#7 Recreation Rd', "D'Abadie, Trinidad"],
-  maps: 'https://www.google.com/maps/search/?api=1&query=7+Recreation+Rd+D%27Abadie+Trinidad',
   hours: '[YOUR OPENING HOURS]',
 };
 
@@ -21,10 +18,23 @@ export const passes = [
 // The pass that is selected when the page loads (Month).
 export const startPass = 2;
 
+// DEMO PRICING: these coaching prices are placeholders, not the coach's real rates.
 export const coaching = [
-  { name: '1-on-1 coaching', text: 'Your programme, your pace, my full attention. And yes, you are doing your last set.', price: '[YOUR PRICE]' },
-  { name: 'Powerlifting prep', text: 'Squat, bench and deadlift built for the platform, by someone who still competes on it.', price: '[YOUR PRICE]' },
-  { name: 'Beginner start', text: 'Never touched a barbell? Good. Quick, simple full-body sessions with nobody watching.', price: '[YOUR PRICE]' },
+  {
+    "name": "1-on-1 coaching",
+    "text": "Your programme, your pace, my full attention. And yes, you are doing your last set.",
+    "price": "$200 a session"
+  },
+  {
+    "name": "Powerlifting prep",
+    "text": "Squat, bench and deadlift built for the platform, by someone who still competes on it.",
+    "price": "$1,200 a month"
+  },
+  {
+    "name": "Beginner start",
+    "text": "Never touched a barbell? Good. Quick, simple full-body sessions with nobody watching.",
+    "price": "$500 a month"
+  }
 ];
 
 // TikTok videos. `id` is the number at the end of the video link.
@@ -37,9 +47,7 @@ export const reels = [
   { id: '7709298539884465426', cap: 'POV: Your trainer is always on his phone', views: '11.2K' },
 ];
 
-const wa = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+const wa = (text: string) => (site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '');
 
-export const bookLink = (pass: string) =>
-  site.whatsapp ? wa(`Hi, I would like to book the ${pass} pass.`) : '#visit';
-
-export const visitLink = site.whatsapp ? wa('Hi, I would like to come and see the gym.') : 'https://wa.me/';
+export const bookLink = (pass: string) => wa(`Hi, I would like to book the ${pass} pass.`) || '#visit';
+export const visitLink = wa('Hi, I would like to come and see the gym.') || 'https://wa.me/';

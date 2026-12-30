@@ -89,36 +89,42 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
   paintBar();
 })();
 
-/* ---------- Passes ---------- */
+/* ---------- Passes: switch with a sliding thumb and one ticket ---------- */
 (() => {
   const sec = $('#passes');
   if (!sec) return;
   const data = JSON.parse(sec.dataset.passes || '[]');
   const number = sec.dataset.wa || '';
-  const cards = $$('[data-pass]', sec);
-  const line = $('.passline', sec);
+  const tabs = $$('[data-pass]', sec);
+  const thumb = $('[data-thumb]', sec);
+  const price = $('[data-price]', sec);
+  const per = $('[data-per]', sec);
+  const blurb = $('[data-blurb]', sec);
   const labels = $$('[data-pass-label]', sec);
-  const blurb = $('[data-pass-blurb]', sec);
-  const book = $('[data-pass-book]', sec);
-  if (!data.length || !line || !blurb || !book) return;
+  const book = $('[data-book]', sec);
+  if (!data.length || !thumb || !price || !per || !blurb || !book) return;
+  const swaps = [price, per, blurb];
   let current = Number(sec.dataset.start || 0);
   let timer;
 
   const pick = (i) => {
     if (i === current) return;
+    current = i;
     clearTimeout(timer);
-    line.classList.add('swap');
+    tabs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+    thumb.style.transform = 'translateX(' + (i * 100) + '%)';
+    swaps.forEach((el) => el.classList.add('swap'));
     timer = setTimeout(() => {
-      current = i;
       const p = data[i];
-      cards.forEach((c, n) => c.setAttribute('aria-pressed', String(n === i)));
-      labels.forEach((l) => { l.textContent = p.label; });
+      price.textContent = p.price;
+      per.textContent = p.per;
       blurb.textContent = p.blurb;
+      labels.forEach((l) => { l.textContent = p.label; });
       if (number) book.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent('Hi, I would like to book the ' + p.label + ' pass.');
-      line.classList.remove('swap');
+      swaps.forEach((el) => el.classList.remove('swap'));
     }, 140);
   };
-  cards.forEach((c) => c.addEventListener('click', () => pick(Number(c.dataset.pass))));
+  tabs.forEach((t) => t.addEventListener('click', () => pick(Number(t.dataset.pass))));
 })();
 
 /* ---------- Load the bar ---------- */
@@ -164,7 +170,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
   const makePlate = (dir) => {
     const el = document.createElement('div');
     el.className = 'plate';
-    el.style.cssText = '--from: ' + (dir * 28) + 'px; width: clamp(9px, 2vw, 26px); height: clamp(100px, 26vw, 200px); border-radius: 6px; background: linear-gradient(180deg, #2F7BFF, #173F99); flex: none';
+    el.style.cssText = '--from: ' + (dir * 28) + 'px; width: clamp(9px, 2vw, 26px); height: clamp(100px, 26vw, 200px); border-radius: 6px; background: linear-gradient(180deg, #F03A2E, #8E1410); flex: none';
     return el;
   };
 
@@ -186,7 +192,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
     shake.classList.toggle('shake', holding);
     trk.style.transform = 'scaleX(' + (pairs / MAX) + ')';
     stops.forEach((s, i) => s.classList.toggle('on', i <= pairs));
-    goal.style.color = pairs >= MAX ? '#8FB8FF' : '#9AA3B5';
+    goal.style.color = pairs >= MAX ? '#FFC531' : '#9A9085';
     wnum.classList.toggle('max', pairs >= MAX);
     glow.style.opacity = String(0.35 + pairs * 0.09);
     lineEl.textContent = lifted ? 'Good lift. Three white lights.' : holding ? 'Keep pulling.' : lines[pairs];
@@ -244,6 +250,26 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
   });
   holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
   render();
+})();
+
+/* ---------- Coaching list on phones: one row open at a time, one always open ---------- */
+(() => {
+  const acc = $('[data-acc]');
+  if (!acc) return;
+  const rows = $$('.crow', acc);
+  rows.forEach((row) => {
+    const btn = $('button', row);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      if (row.classList.contains('open')) return;
+      rows.forEach((r) => {
+        const on = r === row;
+        r.classList.toggle('open', on);
+        const b = $('button', r);
+        if (b) b.setAttribute('aria-expanded', String(on));
+      });
+    });
+  });
 })();
 
 /* ---------- Reels: bottom sheet with the TikTok player ---------- */

@@ -1,20 +1,12 @@
 ---
-import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '@fontsource/archivo/latin-800.css';
+import '@fontsource/archivo/latin-900.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import BottomNav from '../components/BottomNav.astro';
-import Hero from '../components/Hero.astro';
-import Passes from '../components/Passes.astro';
-import LoadBar from '../components/LoadBar.astro';
-import Coach from '../components/Coach.astro';
-import Coaching from '../components/Coaching.astro';
-import Reels from '../components/Reels.astro';
-import Visit from '../components/Visit.astro';
-import Footer from '../components/Footer.astro';
+import { site, passes, startPass, coaching, reels, bookLink, visitLink } from '../data/site';
 
 const title = "Fake Muscles Fitness Gym | Private gym in D'Abadie, Trinidad";
 const description = 'A private gym built and run by a three-time national powerlifting champion. Day, week and month passes, plus 1-on-1 coaching.';
@@ -26,7 +18,7 @@ const description = 'A private gym built and run by a three-time national powerl
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta name="theme-color" content="#07080C">
+<meta name="theme-color" content="#0B0A09">
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -35,19 +27,240 @@ const description = 'A private gym built and run by a three-time national powerl
 <link rel="preload" as="image" href="/images/hero.jpg" fetchpriority="high">
 </head>
 <body>
-<div style="background: #07080C; color: #F2F5FA; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
-<Header />
-<BottomNav />
-<main>
-<Hero />
-<Passes />
-<LoadBar />
-<Coach />
-<Coaching />
-<Reels />
-<Visit />
-</main>
-<Footer />
+<div style="background: #0B0A09; color: #F6F1E9; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header class="navc" style="position: sticky; top: 12px; z-index: 5; padding: 12px clamp(16px, 4vw, 40px) 0">
+<nav aria-label="Main" class="navb" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; border-radius: 28px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.08)">
+<a href="#top" style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 19px; text-transform: uppercase">Fake Muscles</a>
+<div style="display: flex; align-items: center; gap: 12px">
+<div class="navlinks" data-links style="position: relative; isolation: isolate; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 15px; font-weight: 500">
+<span aria-hidden="true" class="pill" style="position: absolute; z-index: -1; left: 0; top: 0; width: 0; height: 0; opacity: 0; border-radius: 999px; background: rgba(229, 38, 31, 0.26); pointer-events: none"></span>
+<a href="#passes" style="padding: 10px 14px; border-radius: 999px">Passes</a>
+<a href="#bar" style="padding: 10px 14px; border-radius: 999px">Load the bar</a>
+<a href="#coach" style="padding: 10px 14px; border-radius: 999px">The coach</a>
+<a href="#coaching" style="padding: 10px 14px; border-radius: 999px">Coaching</a>
+<a href="#visit" style="padding: 10px 14px; border-radius: 999px">Visit</a>
+</div>
+<a href="#passes" class="press navcta" style="display: inline-block; padding: 11px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); color: #F6F1E9; font-weight: 600">Get a pass</a>
+</div>
+</nav>
+</header>
+
+<nav aria-label="Sections" class="bnav" style="position: fixed; z-index: 6; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); height: 52px; box-sizing: border-box; border-radius: 26px; overflow: hidden; background: rgba(24, 20, 17, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.14)">
+<button type="button" class="bnl bn-c" aria-expanded="false" tabindex="-1" data-bn-open style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; color: #F6F1E9; font: 600 14px Inter, sans-serif; white-space: nowrap; cursor: pointer"><span data-bn-now>Menu</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4-4 4 4"/></svg></button>
+<div class="bnl bn-e" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; padding: 0 4px">
+<a href="#passes" tabindex="-1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600">Passes</a>
+<a href="#bar" tabindex="-1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600">The bar</a>
+<a href="#coach" tabindex="-1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600">Coach</a>
+<a href="#coaching" tabindex="-1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600">Coaching</a>
+<a href="#visit" tabindex="-1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; font-size: 13px; font-weight: 600">Visit</a>
+</div>
+</nav>
+
+<section id="top" class="wrap" aria-label="Fake Muscles Fitness Gym" style="padding-top: 28px">
+<div class="bento">
+<div class="tile hbig" style="grid-column: span 8; isolation: isolate; min-height: 560px; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 20px">
+<div class="zoom" style="position: absolute; inset: 0; z-index: -3"><img class="kb" src="/images/hero.jpg" fetchpriority="high" decoding="async" alt="Training floor at the gym" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<div aria-hidden="true" class="hsc" style="position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(11, 10, 9, 0.95) 0%, rgba(11, 10, 9, 0.72) 42%, rgba(11, 10, 9, 0.12) 86%), linear-gradient(0deg, rgba(11, 10, 9, 0.92) 0%, rgba(11, 10, 9, 0) 46%)"></div>
+<div aria-hidden="true" style="position: absolute; z-index: -1; left: -300px; bottom: -380px; width: 720px; height: 720px; pointer-events: none"><div class="drift" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(229, 38, 31, 0.36), rgba(229, 38, 31, 0))"></div></div>
+<h1 class="h1n" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(40px, 5.2vw, 72px); line-height: 0.98; white-space: nowrap"><span style="display: block; clip-path: inset(-0.2em -0.3em -0.05em -0.3em)"><span class="lw" style="animation-delay: 80ms">Fake muscles.</span></span><span style="display: block; clip-path: inset(-0.2em -0.3em -0.05em -0.3em)"><span class="lw shine" style="animation-delay: 170ms, 1000ms">Real strength.</span></span><span style="display: block; clip-path: inset(-0.2em -0.3em -0.05em -0.3em)"><span class="lw" style="animation-delay: 260ms">Real results.</span></span></h1>
+<p class="in" style="margin: 0; max-width: 460px; font-size: 18px; color: #E6DED2; animation-delay: 480ms"><span class="dsk">A private gym built and run by a three-time national powerlifting champion. Train in your own space, at your own pace.</span><span class="mob">Built and run by a three-time national powerlifting champion.</span></p>
+<a href="#passes" class="press cta in" style="display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px 17px 32px; border-radius: 999px; background: #D9211B; color: #FFFFFF; font-weight: 600; font-size: 17px; animation-delay: 560ms">Get a pass<svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+</div>
+<div class="hside in" style="grid-column: span 4; min-width: 0; display: flex; flex-direction: column; gap: 16px; animation-delay: 300ms">
+<a href="#bar" class="tile sidet lift press cta" style="flex: 1 1 0; min-width: 0; isolation: isolate; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; color: #F6F1E9">
+<span aria-hidden="true" style="position: absolute; z-index: -1; right: -150px; top: -170px; width: 380px; height: 380px; pointer-events: none"><span class="drift2" style="display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(229, 38, 31, 0.42), rgba(229, 38, 31, 0))"></span></span>
+<span aria-hidden="true" style="display: flex; gap: 8px"><span class="lamp" style="width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 12px rgba(255, 255, 255, 0.8)"></span><span class="lamp" style="width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 12px rgba(255, 255, 255, 0.8); animation-delay: 180ms"></span><span class="lamp" style="width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 12px rgba(255, 255, 255, 0.8); animation-delay: 360ms"></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span class="statn" style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 48px; line-height: 1">675 lb</span><span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: #C9C0B4">The owner's deadlift. Load it.<svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></span>
+</a>
+<div class="tile sidet" style="flex: 1 1 0; min-width: 0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 600"><span>Passes</span><span class="dsk" style="font-size: 13px; font-weight: 400; color: #9A9085">TT dollars, no contract</span></div>
+<div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; color: #C9C0B4"><span>Day</span><span style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 20px; color: #F6F1E9">$50</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; color: #C9C0B4"><span>Week</span><span style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 20px; color: #F6F1E9">$150</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; color: #C9C0B4"><span>Month</span><span style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 20px; color: #F6F1E9">$400</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 15px; color: #C9C0B4"><span>Student</span><span style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 20px; color: #F6F1E9">$300</span></div>
+</div>
+</div>
+</div>
+<div class="hfact" style="grid-column: span 4; min-width: 0; padding: 18px 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; gap: 8px"><div class="statn" style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 40px; line-height: 1">3×</div><div style="font-size: 15px; color: #C9C0B4">National powerlifting champion</div></div>
+
+<div class="hfact" style="grid-column: span 4; min-width: 0; padding: 18px 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; gap: 8px"><div class="statn" style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 40px; line-height: 1">D'Abadie</div><div style="font-size: 15px; color: #C9C0B4">Recreation Rd, Trinidad</div></div>
+<div class="hfact" style="grid-column: span 4; min-width: 0; padding: 18px 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column; gap: 8px"><div class="statn" style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 40px; line-height: 1">IPF II</div><div style="font-size: 15px; color: #C9C0B4">Level II strength coach</div></div>
+</div>
+</section>
+
+<div aria-hidden="true" style="overflow: hidden; margin-top: clamp(40px, 6vw, 80px); padding: 15px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #C9C0B4">
+<div class="mq" style="display: flex; align-items: center; width: max-content; font: 800 14px Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap"><span style="padding: 0 22px">Privacy</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">Focus</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">Gains</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">No contract</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">3× national champion</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">IPF Level II coach</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">From $50 a day</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">D'Abadie, Trinidad</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">Privacy</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">Focus</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">Gains</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">No contract</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">3× national champion</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">IPF Level II coach</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">From $50 a day</span><span style="opacity: 0.55">●</span><span style="padding: 0 22px">D'Abadie, Trinidad</span><span style="opacity: 0.55">●</span></div>
+</div>
+
+<section id="passes" class="wrap sec" data-passes={JSON.stringify(passes)} data-start={startPass} data-wa={site.whatsapp}>
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; margin-bottom: 22px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(28px, 3.3vw, 44px); line-height: 1.04">Choose your pass</h2>
+<div role="group" aria-label="Pass type" class="seg" style="position: relative; display: flex; padding: 5px; border-radius: 999px; background: #1A1714; border: 1px solid rgba(255, 255, 255, 0.1)">
+<span aria-hidden="true" class="segthumb" data-thumb style="position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px; background: #F6F1E9; transform: translateX(200%)"></span>
+{passes.map((p, i) => (
+<button type="button" aria-pressed={i === startPass ? 'true' : 'false'} data-pass={i} style="position: relative; flex: 1 1 0; min-width: 0; padding: 12px 26px; border: 0; border-radius: 999px; background: transparent; font: 600 15px Inter, sans-serif; cursor: pointer">{p.label}</button>
+))}
+</div>
+</div>
+<div class="tile rv ticket" style="display: grid; grid-template-columns: 1.15fr 1fr">
+<div class="tk-l" style="isolation: isolate; position: relative; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="position: absolute; z-index: -1; left: -160px; bottom: -260px; width: 560px; height: 560px; pointer-events: none"><div class="drift2" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(229, 38, 31, 0.3), rgba(229, 38, 31, 0))"></div></div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC531"><span data-pass-label>{passes[startPass].label}</span> pass</p>
+<div class="swapb" data-price style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(76px, 11vw, 150px); line-height: 0.9; font-variant-numeric: tabular-nums">{passes[startPass].price}</div>
+<p class="swapb" data-per style="margin: 6px 0 0; font-size: 17px; color: #C9C0B4">{passes[startPass].per}</p>
+</div>
+<div class="tk-r" style="padding: clamp(28px, 4vw, 52px); border-left: 1px dashed rgba(255, 255, 255, 0.22); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px">
+<p aria-live="polite" class="swapb" data-blurb style="margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; line-height: 1.25">{passes[startPass].blurb}</p>
+<p style="margin: 0; font-size: 15px; color: #9A9085">Prices in TT dollars. No contract.</p>
+<a href={bookLink(passes[startPass].label)} data-book class="press paybtn" style="display: inline-block; padding: 16px 28px; border-radius: 999px; background: #D9211B; color: #FFFFFF; font-weight: 600">Book the <span data-pass-label>{passes[startPass].label}</span> pass on WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section id="bar" class="wrap sec">
+<div class="bento rv">
+<div class="tile" style="grid-column: span 8; isolation: isolate; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center">
+<div aria-hidden="true" style="position: absolute; z-index: -1; left: calc(50% - 330px); top: 60px; width: 660px; height: 660px; pointer-events: none; opacity: 0.44" class="glowo" data-glow><div class="drift2" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(229, 38, 31, 0.3), rgba(229, 38, 31, 0))"></div></div>
+<h2 style="align-self: flex-start; margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(28px, 3.3vw, 44px); line-height: 1.04; text-align: left">Go on. Load the bar.</h2>
+<div aria-hidden="true" class="dip" data-dip style="width: 100%">
+<div data-shake style="width: 100%; height: clamp(120px, 30vw, 220px); display: flex; align-items: center; justify-content: center">
+<div class="bend" data-bend="-1" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: row-reverse; align-items: center; gap: 3px; transform-origin: right center; transform: rotate(-0.5deg)">
+<div style="width: 12px; height: 56px; border-radius: 4px; background: #C9D1E0; flex: none"></div>
+<div class="plate" style="--from: -28px; width: clamp(9px, 2vw, 26px); height: clamp(100px, 26vw, 200px); border-radius: 6px; background: linear-gradient(180deg, #F03A2E, #8E1410); flex: none"></div>
+</div>
+<div style="width: clamp(96px, 18vw, 240px); height: 14px; background: linear-gradient(180deg, #E8EDF6, #8E97A8); flex: none"></div>
+<div class="bend" data-bend="1" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 3px; transform-origin: left center; transform: rotate(0.5deg)">
+<div style="width: 12px; height: 56px; border-radius: 4px; background: #C9D1E0; flex: none"></div>
+<div class="plate" style="--from: 28px; width: clamp(9px, 2vw, 26px); height: clamp(100px, 26vw, 200px); border-radius: 6px; background: linear-gradient(180deg, #F03A2E, #8E1410); flex: none"></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="width: 72%; height: 1px; margin-top: -30px; background: rgba(255, 255, 255, 0.14)"></div>
+<div aria-hidden="true" style="width: min(100%, 560px); display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; height: 12px; display: flex; align-items: center; justify-content: space-between">
+<div style="position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; background: rgba(255, 255, 255, 0.14)"></div>
+<div class="trk" data-trk style="position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; background: #FF4A3D; transform-origin: left center; transform: scaleX(0.142857)"></div>
+{Array.from({ length: 8 }, (_, i) => (
+<span class={i <= 1 ? 'stop on' : 'stop'} style="position: relative; width: 12px; height: 12px; border-radius: 50%"></span>
+))}
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: #9A9085"><span>Empty bar, 45 lb</span><span data-goal style="font-weight: 600; color: #9A9085; transition: color 300ms ease">The owner's deadlift, 675 lb</span></div>
+</div>
+</div>
+<div class="tile barside" style="grid-column: span 4; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(44px, 5.4vw, 68px); line-height: 0.9; font-variant-numeric: tabular-nums" class="wnum" data-wnum><span data-w>135</span> LB</div>
+<div style="font-size: 18px; color: #C9C0B4; min-height: 28px" data-line>A warm-up. Nobody is filming yet.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px">
+<button type="button" class="press barbtn" data-add style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: #F6F1E9; color: #0B0A09; font: 600 16px Inter, sans-serif; cursor: pointer">Add a pair of plates</button>
+<button type="button" class="press" aria-label="Hold to lift the bar" data-hold hidden style="position: relative; overflow: hidden; min-height: 52px; padding: 0 32px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); background: transparent; color: #F6F1E9; font: 600 16px Inter, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none">Hold to lift<span aria-hidden="true" class="holdfill" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #D9211B; color: #FFFFFF">Hold to lift</span></button>
+<a href="#coaching" data-lifted hidden class="press pay" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #F6F1E9; color: #0B0A09; font-weight: 600">Train with the man who pulls this</a>
+<button type="button" class="press barbtn" data-strip style="min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; color: #F6F1E9; font: 600 16px Inter, sans-serif; cursor: pointer">Strip the bar</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="coach" class="wrap sec">
+<div class="rv coachrow" style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 5vw, 72px); align-items: center">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9085"><span style="width: 22px; height: 4px; border-radius: 2px; background: #FFC531"></span>The man behind the name</p>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(28px, 3.3vw, 44px); line-height: 1.04">Four walls. Zero budget.</h2>
+<p style="margin: 0; font-size: clamp(19px, 2vw, 25px); line-height: 1.4; font-weight: 500; color: #F6F1E9">I built Fake Muscles for me. <span class="dsk" style="color: #9A9085">Somewhere to put in the work without the noise. </span><span style="color: #9A9085">Now the doors are open, and everything I learned lifting for Trinidad and Tobago goes into how you train here.</span></p>
+<div class="cstrip" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 6px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12)">
+<div style="padding-right: 14px"><div style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 28px; line-height: 1; color: #FFC531">3×</div><div style="margin-top: 6px; font-size: 14px; color: #C9C0B4">National champion, 105 kg</div></div>
+<div style="padding-right: 14px"><div style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 28px; line-height: 1; color: #FFC531">93 kg</div><div style="margin-top: 6px; font-size: 14px; color: #C9C0B4">Junior and open record holder</div></div>
+<div style="padding-right: 14px"><div style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 28px; line-height: 1; color: #FFC531">NAPF</div><div style="margin-top: 6px; font-size: 14px; color: #C9C0B4">Silver medallist, 2023/25</div></div>
+<div><div style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 28px; line-height: 1; color: #FFC531">IPF II</div><div style="margin-top: 6px; font-size: 14px; color: #C9C0B4">Level II strength and conditioning coach</div></div>
+</div>
+</div>
+<img src="/images/coach.jpg" loading="lazy" decoding="async" alt="Lifter setting up for a deadlift in a dark gym" class="cph" style="display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 32px; object-fit: cover">
+</div>
+</section>
+
+<section id="coaching" class="wrap sec">
+<div class="rv coachg" style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); align-items: start">
+<div class="csticky" style="position: sticky; top: 110px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(28px, 3.3vw, 44px); line-height: 1.04">Coaching that stays off its phone</h2>
+<a href="#visit" class="press dskb" style="display: inline-block; padding: 15px 26px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); font-weight: 600">Ask about coaching</a>
+</div>
+<div class="cacc" data-acc style="flex-direction: column; gap: 10px">
+{coaching.map((c, i) => (
+<div class={i === 0 ? 'crow open' : 'crow'} style="border-radius: 22px">
+<button type="button" aria-expanded={i === 0 ? 'true' : 'false'} style="width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 26px); border: 0; background: transparent; color: #F6F1E9; font: 600 clamp(18px, 1.7vw, 22px) Inter, sans-serif; text-align: left; cursor: pointer">
+<span aria-hidden="true" class="cnum" style="flex: none; width: 30px; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: 26px; line-height: 1">{'0' + (i + 1)}</span>
+<span style="flex: 1 1 auto; min-width: 0">{c.name}</span>
+<span style="flex: none; font-size: 13px; font-weight: 600; color: #FFC531; white-space: nowrap">{c.price}</span>
+</button>
+<div class="cpan" style="display: grid"><div style="overflow: hidden; min-height: 0"><p class="cpt" style="margin: 0; padding: 0 18px 18px 62px; font-size: 15px; line-height: 1.5; color: #E6DED2">{c.text}</p></div></div>
+</div>
+))}
+</div>
+</div>
+</section>
+
+<section aria-label="From the feed" class="wrap sec" data-reels={JSON.stringify(reels)} data-handle={site.tiktok} style="position: relative">
+<div class="rv reelsec" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: clamp(24px, 5vw, 72px); align-items: center">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(28px, 3.3vw, 44px); line-height: 1.04">We take lifting seriously. Ourselves, less so.</h2>
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(40px, 5vw, 64px); line-height: 1; color: #FFC531">305.6K</span><span style="font-size: 15px; color: #C9C0B4">views on the top video</span></div>
+<a href="https://www.tiktok.com/@mrfakemuscles" style="padding: 8px 0; font-weight: 600; color: #FFC531">@mrfakemuscles on TikTok</a>
+</div>
+<div class="rgrid" tabindex="0" role="region" aria-label="Videos">
+<div style="position: relative; border-radius: 28px; overflow: hidden; background: #1C1815" class="reel big"><img class="rz" src="/images/reel-1.jpg" loading="lazy" decoding="async" alt="Video cover: POV: You can’t afford personal training" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(11, 10, 9, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">305.6K views</div><button type="button" class="press" aria-label="Play video: POV: You can’t afford personal training" data-reel="0" style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(11, 10, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+<div style="position: relative; border-radius: 28px; overflow: hidden; background: #1C1815" class="reel"><img class="rz" src="/images/reel-2.jpg" loading="lazy" decoding="async" alt="Video cover: POV: Your trainer asks where you feel it" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(11, 10, 9, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">134K views</div><button type="button" class="press" aria-label="Play video: POV: Your trainer asks where you feel it" data-reel="1" style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(11, 10, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+<div style="position: relative; border-radius: 28px; overflow: hidden; background: #1C1815" class="reel"><img class="rz" src="/images/reel-3.jpg" loading="lazy" decoding="async" alt="Video cover: POV: Your quiet client speaks for the first time" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(11, 10, 9, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">34.9K views</div><button type="button" class="press" aria-label="Play video: POV: Your quiet client speaks for the first time" data-reel="2" style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(11, 10, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+<div style="position: relative; border-radius: 28px; overflow: hidden; background: #1C1815" class="reel"><img class="rz" src="/images/reel-4.jpg" loading="lazy" decoding="async" alt="Video cover: POV: Your client isn’t funny but their personal training fee is due" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(11, 10, 9, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">13.2K views</div><button type="button" class="press" aria-label="Play video: POV: Your client isn’t funny but their personal training fee is due" data-reel="3" style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(11, 10, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+<div style="position: relative; border-radius: 28px; overflow: hidden; background: #1C1815" class="reel"><img class="rz" src="/images/reel-5.jpg" loading="lazy" decoding="async" alt="Video cover: POV: Your trainer is always on his phone" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(11, 10, 9, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">11.2K views</div><button type="button" class="press" aria-label="Play video: POV: Your trainer is always on his phone" data-reel="4" style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(11, 10, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+</div>
+</div>
+<div class="sheetwrap" data-sheet inert style="position: fixed; inset: 0; z-index: 20">
+<div class="sheetbg" data-sheet-close style="position: absolute; inset: 0; background: rgba(6, 4, 3, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Video" style="position: absolute; left: 50%; bottom: 12px; width: min(760px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; box-sizing: border-box; padding: 12px 20px 20px; border-radius: 32px; background: #1C1815; border: 1px solid rgba(255, 255, 255, 0.1)">
+<div aria-hidden="true" style="width: 40px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 16px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div data-player style="flex: none; width: min(100%, 250px); aspect-ratio: 9 / 16; margin: 0 auto; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: #0B0A09; border: 1px solid rgba(255, 255, 255, 0.08)"></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9085"><span data-reel-views></span> views on TikTok</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1" data-reel-cap></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<a href={`https://www.tiktok.com/@${site.tiktok}`} data-reel-url target="_blank" rel="noopener" class="press" style="display: inline-block; padding: 14px 24px; border-radius: 999px; background: #F6F1E9; color: #0B0A09; font-weight: 600">Watch on TikTok</a>
+<button type="button" class="press" data-sheet-close data-sheet-x style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: #F6F1E9; font: 600 16px Inter, sans-serif; cursor: pointer">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="visit" class="wrap sec" style="padding-bottom: clamp(48px, 6vw, 80px)">
+<div class="bento rv">
+<div class="tile v-l" style="grid-column: span 7; isolation: isolate; min-height: 440px; padding: clamp(28px, 4vw, 56px); background: #D9211B; border-color: #D9211B; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 20px">
+<div aria-hidden="true" style="position: absolute; z-index: -1; right: -180px; top: -220px; width: 620px; height: 620px; pointer-events: none"><div class="drift" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 150, 90, 0.5), rgba(255, 150, 90, 0))"></div></div>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; letter-spacing: -0.03em; font-size: clamp(40px, 5.4vw, 76px); line-height: 0.98; color: #FFFFFF">Privacy.<br>Focus. Gains.</h2>
+<p style="margin: 0; max-width: 420px; font-size: 18px; color: #FFE9E0">Come and see it for yourself. Your first session starts with a message.</p>
+<a href={visitLink} class="press" style="display: inline-block; padding: 16px 28px; border-radius: 999px; background: #F6F1E9; color: #0B0A09; font-weight: 600">Message on WhatsApp</a>
+</div>
+<div class="tile v-r" style="grid-column: span 5; min-height: 440px; display: flex; align-items: flex-end">
+<img src="/images/visit.jpg" loading="lazy" decoding="async" alt="Dumbbell rack and training floor" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 10, 9, 0.94) 0%, rgba(11, 10, 9, 0.55) 55%, rgba(11, 10, 9, 0.25) 100%)"></div>
+<div style="position: relative; width: 100%; box-sizing: border-box; padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #C9C0B4">Find us</p>
+<p style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3">#7 Recreation Rd<br>D'Abadie, Trinidad</p>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); color: #E6DED2">{site.hours}</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=7+Recreation+Rd+D%27Abadie+Trinidad" style="padding: 8px 0 0; font-weight: 600; color: #FFC531">Get directions</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="foot" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 40px) 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #9A9085">
+<span>Fake Muscles Fitness Gym. All praise to the Most High.</span>
+<span>Website by PT Digital Studio</span>
+</footer>
 </div>
 <script>
 import '../scripts/main.js';

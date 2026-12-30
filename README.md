@@ -1,4 +1,4 @@
-# Fake Muscles Fitness Gym
+# Fake Muscles Fitness Gym (tiles, plate red)
 
 Homepage demo, built with Astro. Static output, no server needed.
 
@@ -18,17 +18,16 @@ Everything the client supplies is in `src/data/site.ts`:
 
 - `whatsapp`: number in international format, digits only. Until it is set, the pass booking button scrolls to the Visit section.
 - `hours`: opening hours.
-- `coaching`: the three services and their prices.
+- `coaching`: the three services and their prices. These are demo prices, not his real rates.
 - `passes`: pass names, prices and lines.
 - `reels`: TikTok video ids, captions and view counts. Covers are `public/images/reel-1.jpg` to `reel-5.jpg`, in the same order.
 
-Photos are in `public/images`. `hero.jpg`, `coach.jpg` and `visit.jpg` are stock placeholders to swap for the gym's own photos.
+`public/images/hero.jpg`, `coach.jpg` and `visit.jpg` are stock placeholders to swap for the gym's own photos.
 
 Set the live address in `astro.config.mjs` once the domain is known.
 
 ## Structure
 
 - `src/pages/index.astro`: the page.
-- `src/components/`: one file per section.
 - `src/styles/global.css`: animations, states and the phone layout.
-- `src/scripts/main.js`: navigation, pass picker, the barbell, the video sheet.
+- `src/scripts/main.js`: navigation, pass switch, the barbell, coaching rows, the video sheet.
