@@ -1,0 +1,56 @@
+---
+import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import BottomNav from '../components/BottomNav.astro';
+import Hero from '../components/Hero.astro';
+import Passes from '../components/Passes.astro';
+import LoadBar from '../components/LoadBar.astro';
+import Coach from '../components/Coach.astro';
+import Coaching from '../components/Coaching.astro';
+import Reels from '../components/Reels.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+
+const title = "Fake Muscles Fitness Gym | Private gym in D'Abadie, Trinidad";
+const description = 'A private gym built and run by a three-time national powerlifting champion. Day, week and month passes, plus 1-on-1 coaching.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#07080C">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL('/images/hero.jpg', Astro.site)}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" as="image" href="/images/hero.jpg" fetchpriority="high">
+</head>
+<body>
+<div style="background: #07080C; color: #F2F5FA; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<Header />
+<BottomNav />
+<main>
+<Hero />
+<Passes />
+<LoadBar />
+<Coach />
+<Coaching />
+<Reels />
+<Visit />
+</main>
+<Footer />
+</div>
+<script>
+import '../scripts/main.js';
+</script>
+</body>
+</html>

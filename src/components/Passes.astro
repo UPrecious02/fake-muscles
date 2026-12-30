@@ -1,0 +1,25 @@
+---
+import { site, passes, startPass, bookLink } from '../data/site';
+---
+<section id="passes" data-passes={JSON.stringify(passes)} data-start={startPass} data-wa={site.whatsapp} style="position: relative; isolation: isolate; overflow: clip; background: #0C0E15">
+<div aria-hidden="true" style="position: absolute; z-index: -1; left: -140px; top: -80px; width: 620px; height: 620px; pointer-events: none"><div class="drift" style="width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(47, 123, 255, 0.15), rgba(47, 123, 255, 0))"></div></div>
+<div class="rv sp" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 8vw, 112px) clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(30px, 3.8vw, 48px); line-height: 0.95; text-transform: uppercase">Choose your pass</h2>
+<p style="margin: 0; font-size: 15px; color: #9AA3B5">Prices in TT dollars. No contract.</p>
+</div>
+<div role="group" aria-label="Pass type" style="display: flex; flex-wrap: wrap; gap: 16px">
+{passes.map((p, i) => (
+<button type="button" class="card" aria-pressed={i === startPass ? 'true' : 'false'} data-pass={i} style="flex: 1 1 150px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 2vw, 24px); border-radius: 28px; color: #F2F5FA; font-family: Inter, sans-serif; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 600">{p.label}<span aria-hidden="true" class="ring" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%"></span></span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(44px, 4.6vw, 60px); line-height: 0.95">{p.price}</span>
+<span class="per" style="font-size: 15px">{p.per}</span>
+</button>
+))}
+</div>
+<div style="box-sizing: border-box; padding: 20px 20px 20px 28px; border-radius: 28px; background: #10131B; border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+<p aria-live="polite" style="margin: 0; flex: 1 1 320px; font-size: 18px; color: #C5CCDA; " class="passline"><strong style="color: #F2F5FA; font-weight: 600"><span data-pass-label>{passes[startPass].label}</span> pass.</strong> <span data-pass-blurb>{passes[startPass].blurb}</span></p>
+<a href={bookLink(passes[startPass].label)} data-pass-book class="press paybtn" style="display: inline-block; padding: 16px 28px; border-radius: 999px; background: #1F5FE0; color: #FFFFFF; font-weight: 600">Book the <span data-pass-label>{passes[startPass].label}</span> pass on WhatsApp</a>
+</div>
+</div>
+</section>

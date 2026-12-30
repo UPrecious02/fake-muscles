@@ -1,0 +1,31 @@
+---
+import { site, reels } from '../data/site';
+---
+<section aria-label="From the feed" class="sp" data-reels={JSON.stringify(reels)} data-handle={site.tiktok} style="position: relative; background: #0C0E15; border-top: 1px solid rgba(255, 255, 255, 0.06); padding: clamp(56px, 8vw, 112px) 0">
+<div class="rv" style="max-width: 1200px; margin: 0 auto 32px; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: clamp(30px, 3.8vw, 48px); line-height: 0.95; text-transform: uppercase">We take lifting seriously.<br>Ourselves, less so.</h2>
+<a href={`https://www.tiktok.com/@${site.tiktok}`} target="_blank" rel="noopener" style="padding: 12px 0; font-weight: 600; color: #8FB8FF">@{site.tiktok} on TikTok</a>
+</div>
+<div class="reels" tabindex="0" role="region" aria-label="Reels, scroll sideways" style="display: flex; gap: 16px; overflow-x: auto; padding: 0 max(clamp(20px, 4vw, 40px), calc((100% - 1200px) / 2 + 40px)); scroll-padding-left: max(clamp(20px, 4vw, 40px), calc((100% - 1200px) / 2 + 40px))">
+{reels.map((r, i) => (
+<div style="position: relative; flex: none; width: min(72vw, 260px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #131826" class="reel"><img class="rz" src={`/images/reel-${i + 1}.jpg`} alt={`Video cover: ${r.cap}`} width="464" height="825" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div style="position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px; background: rgba(7, 8, 12, 0.66); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600">{r.views} views</div><button type="button" class="press" aria-label={`Play video: ${r.cap}`} data-reel={i} style="position: absolute; bottom: 8px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(7, 8, 12, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+))}
+</div>
+<div class="sheetwrap" data-sheet inert style="position: fixed; inset: 0; z-index: 20">
+<div class="sheetbg" data-sheet-close style="position: absolute; inset: 0; background: rgba(3, 4, 7, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px)"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Video" style="position: absolute; left: 50%; bottom: 12px; width: min(760px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; box-sizing: border-box; padding: 12px 20px 20px; border-radius: 32px; background: #141824; border: 1px solid rgba(255, 255, 255, 0.1)">
+<div aria-hidden="true" style="width: 40px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 16px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div data-player style="flex: none; width: min(100%, 250px); aspect-ratio: 9 / 16; margin: 0 auto; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: #07080C; border: 1px solid rgba(255, 255, 255, 0.08)"></div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA3B5"><span data-reel-views></span> views on TikTok</p>
+<p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1" data-reel-cap></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+<a href={`https://www.tiktok.com/@${site.tiktok}`} data-reel-url target="_blank" rel="noopener" class="press" style="display: inline-block; padding: 14px 24px; border-radius: 999px; background: #F2F5FA; color: #07080C; font-weight: 600">Watch on TikTok</a>
+<button type="button" class="press" data-sheet-close data-sheet-x style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: transparent; color: #F2F5FA; font: 600 16px Inter, sans-serif; cursor: pointer">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
